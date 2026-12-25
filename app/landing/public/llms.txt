@@ -1,11 +1,10 @@
 # txKit
 
-> Open transaction-safety primitive for Web3. Decode, preview, and simulate any
-> transaction before it's signed. An open standard built for the agent era,
-> useful today for every dApp, multisig, and DAO.
+> Decode a Web3 transaction and dry-run it before the wallet opens. An open
+> transaction format and React components, built for the agent era.
 
-txKit is open-core: the SDK and protocol spec are Apache 2.0; verification is
-offered as a hosted SaaS at verify.txkit.dev. txKit never holds keys - it sits
+txKit is open-core: the SDK and protocol spec are Apache 2.0; hosted
+verification is planned. txKit never holds keys - it sits
 on the pre-signing layer between transaction producers (AI agents, dApp UI,
 multisig coordinators) and signers (wallets, OWS endpoints, hardware devices).
 

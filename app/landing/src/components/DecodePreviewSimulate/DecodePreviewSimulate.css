@@ -48,6 +48,14 @@
   margin: 0;
 }
 
+.dps__planned {
+  margin-left: var(--txkit-space-2);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--txkit-color-text-secondary);
+}
+
 .dps__description {
   font-size: 0.9375rem;
   line-height: 1.55;

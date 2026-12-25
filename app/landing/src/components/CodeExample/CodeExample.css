@@ -71,6 +71,7 @@
 .tok-kw { color: #C084FC; }
 .tok-fn { color: #93C5FD; }
 .tok-str { color: #84CC16; }
+.tok-com { color: var(--txkit-color-text-tertiary); }
 .tok-tag { color: #F472B6; }
 .tok-attr { color: #94A3B8; }
 
@@ -174,68 +175,6 @@
   color: var(--txkit-color-text);
   font-weight: 600;
   font-size: 0.9375rem;
-}
-
-.tx-mock__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--txkit-space-2);
-  list-style: none;
-  margin: var(--txkit-space-2) 0 0;
-  padding: var(--txkit-space-4) 0 0;
-  border-top: 1px solid var(--txkit-color-border);
-}
-
-.tx-mock__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  padding: 6px 12px;
-  border-radius: var(--txkit-radius-pill);
-  border: 1px solid;
-}
-
-.tx-mock__badge svg {
-  flex-shrink: 0;
-}
-
-.tx-mock__badge--ok {
-  color: var(--txkit-color-lime);
-  border-color: rgba(132, 204, 22, 0.3);
-  background: rgba(132, 204, 22, 0.06);
-}
-
-.tx-mock__badge--warn {
-  color: var(--txkit-color-amber);
-  border-color: rgba(245, 158, 11, 0.3);
-  background: rgba(245, 158, 11, 0.06);
-}
-
-.tx-mock__sign {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--txkit-space-2);
-  margin-top: var(--txkit-space-3);
-  padding: var(--txkit-space-3) var(--txkit-space-5);
-  background: var(--txkit-color-primary);
-  color: #FFFFFF;
-  border-radius: var(--txkit-radius-md);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  min-height: 48px;
-  transition:
-    background var(--txkit-duration-fast) var(--txkit-easing),
-    box-shadow var(--txkit-duration-base) var(--txkit-easing),
-    transform var(--txkit-duration-fast) var(--txkit-easing);
-}
-
-.tx-mock__sign:hover {
-  background: var(--txkit-color-primary-hover);
-  box-shadow: 0 0 32px rgba(67, 56, 202, 0.5);
-  transform: translateY(-1px);
 }
 
 @media (max-width: 960px) {

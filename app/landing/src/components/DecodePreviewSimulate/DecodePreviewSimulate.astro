@@ -3,24 +3,25 @@ import './DecodePreviewSimulate.css'
 
 type IconKey = 'decode' | 'preview' | 'simulate'
 
-const items: { iconKey: IconKey, title: string, description: string, code: string }[] = [
+const items: { iconKey: IconKey, title: string, description: string, code: string, isPlanned?: boolean }[] = [
   {
     iconKey: 'decode',
     title: 'Decode',
-    description: 'Calldata becomes a sentence. ABI lookups, ERC-7730 clear-signing, and a custom decoder registry.',
-    code: 'decode(envelope) ⇒\n  USDC.transfer(\n    0x742d…7E91,\n    250.00\n  )',
+    description: 'Calldata becomes a sentence. Pass an ABI or your own registry of contracts, with ERC-7730 clear-signing rules.',
+    code: 'decodeCall(call) ⇒\n  transfer(\n    0xd8dA…6045,\n    250000000n\n  )',
   },
   {
     iconKey: 'preview',
     title: 'Preview',
     description: 'See every state change before signing. Token transfers, allowance grants, NFT moves, gas costs.',
     code: 'preview(envelope) ⇒\n  -250.00 USDC\n  -0.00012 ETH gas\n  +allowance: 0',
+    isPlanned: true,
   },
   {
     iconKey: 'simulate',
     title: 'Simulate',
-    description: 'Catch reverts before they cost gas. Forked-state simulation surfaces slippage and MEV exposure.',
-    code: 'simulate(envelope) ⇒\n  status: ok\n  trace: 4 calls\n  mev_risk: low',
+    description: 'Catch reverts before they cost gas. TransactionButton makes a dry run and estimates gas before the wallet opens.',
+    code: '<TransactionButton /> ⇒\n  dry run: reverted\n  status: simulation-failed\n  wallet: not opened',
   },
 ]
 ---
@@ -52,7 +53,10 @@ const items: { iconKey: IconKey, title: string, description: string, code: strin
               </svg>
             ) }
           </span>
-          <h2 class="dps__title">{ item.title }</h2>
+          <h2 class="dps__title">
+            { item.title }
+            { item.isPlanned && <span class="dps__planned mono">planned</span> }
+          </h2>
           <p class="dps__description">{ item.description }</p>
           <pre class="dps__code mono">{ item.code }</pre>
         </article>
