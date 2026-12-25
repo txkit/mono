@@ -13,7 +13,8 @@ concurrency:
 jobs:
   playwright:
     name: Playwright (${{ matrix.project }})
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.59 has no browser builds for the Ubuntu 26.04 behind ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false

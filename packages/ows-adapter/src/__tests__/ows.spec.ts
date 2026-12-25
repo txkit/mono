@@ -10,7 +10,7 @@ describe('toOwsSignAndSend', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
       from: '0x0000000000000000000000000000000000000099',
-      calls: [{ to: '0x0000000000000000000000000000000000000001', data: '0xabcd', value: '0x10' }],
+      calls: [{ operation: 'call', to: '0x0000000000000000000000000000000000000001', data: '0xabcd', value: '0x10' }],
       validity: { notAfter: 9999999999 },
       description: { short: 'Test transfer', action: 'transfer' },
       metadata: { protocol: 'test', tokenMovements: [], counterparties: [] },
@@ -32,7 +32,7 @@ describe('toOwsSignAndSend', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
       from: '0x0000000000000000000000000000000000000005',
-      calls: [{ to: '0x0000000000000000000000000000000000000002', data: '0x' }],
+      calls: [{ operation: 'call', to: '0x0000000000000000000000000000000000000002', data: '0x' }],
       validity: { notAfter: 9999999999 },
       description: { short: 'Approve', action: 'approve' },
       metadata: {
@@ -73,7 +73,7 @@ describe('toOwsSignAndSend', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
       from: '0x0000000000000000000000000000000000000099',
-      calls: [{ to: '0x0000000000000000000000000000000000000001', data: '0x' }],
+      calls: [{ operation: 'call', to: '0x0000000000000000000000000000000000000001', data: '0x' }],
       validity: { notAfter: 9999999999 },
       description: { short: 'noop', action: 'other' },
       metadata: { protocol: 'test', tokenMovements: [], counterparties: [] },
@@ -94,7 +94,7 @@ describe('toOwsSignAndSend', () => {
   it('omits atomicRequired for single-call envelopes (EIP-5792 only applies to batches)', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
-      calls: [{ to: '0x0000000000000000000000000000000000000010', data: '0x' }],
+      calls: [{ operation: 'call', to: '0x0000000000000000000000000000000000000010', data: '0x' }],
       validity: { notAfter: 9999999999 },
       description: { short: 'Single call', action: 'other' },
       metadata: { protocol: 'test', tokenMovements: [], counterparties: [] },
@@ -108,8 +108,8 @@ describe('toOwsSignAndSend', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
       calls: [
-        { to: '0x0000000000000000000000000000000000000020', data: '0x' },
-        { to: '0x0000000000000000000000000000000000000021', data: '0x' },
+        { operation: 'call', to: '0x0000000000000000000000000000000000000020', data: '0x' },
+        { operation: 'call', to: '0x0000000000000000000000000000000000000021', data: '0x' },
       ],
       validity: { notAfter: 9999999999 },
       description: { short: 'Batch', action: 'other' },
@@ -125,8 +125,8 @@ describe('toOwsSignAndSend', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
       calls: [
-        { to: '0x0000000000000000000000000000000000000030', data: '0x' },
-        { to: '0x0000000000000000000000000000000000000031', data: '0x' },
+        { operation: 'call', to: '0x0000000000000000000000000000000000000030', data: '0x' },
+        { operation: 'call', to: '0x0000000000000000000000000000000000000031', data: '0x' },
       ],
       validity: { notAfter: 9999999999 },
       description: { short: 'Batch no atomic', action: 'other' },
@@ -140,7 +140,7 @@ describe('toOwsSignAndSend', () => {
   it('threads risk action and reasons through simulation', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
-      calls: [{ to: '0x0000000000000000000000000000000000000040', data: '0x' }],
+      calls: [{ operation: 'call', to: '0x0000000000000000000000000000000000000040', data: '0x' }],
       validity: { notAfter: 9999999999 },
       description: { short: 'risky', action: 'other' },
       metadata: { protocol: 'test', tokenMovements: [], counterparties: [] },
@@ -158,7 +158,7 @@ describe('toOwsSignAndSend', () => {
   it('preserves consumer-supplied meta fields (non-destructive annotation)', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
-      calls: [{ to: '0x0000000000000000000000000000000000000050', data: '0x' }],
+      calls: [{ operation: 'call', to: '0x0000000000000000000000000000000000000050', data: '0x' }],
       validity: { notAfter: 9999999999 },
       description: { short: 'preserve meta', action: 'other' },
       metadata: { protocol: 'test', tokenMovements: [], counterparties: [] },
@@ -177,7 +177,7 @@ describe('toOwsSignAndSend', () => {
   it('forwards an empty data field as 0x rather than dropping it', () => {
     const envelope = createEvmTx({
       chain: 'eip155:1',
-      calls: [{ to: '0x0000000000000000000000000000000000000060' }],
+      calls: [{ operation: 'call', to: '0x0000000000000000000000000000000000000060' }],
       validity: { notAfter: 9999999999 },
       description: { short: 'no data', action: 'transfer' },
       metadata: { protocol: 'test', tokenMovements: [], counterparties: [] },

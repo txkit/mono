@@ -19,7 +19,7 @@ describe('BUILTIN_REGISTRY - ERC-20', () => {
 
     const result = await decodeCall(
       {
-        call: { to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', data },
+        call: { operation: 'call', to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', data },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -41,7 +41,7 @@ describe('BUILTIN_REGISTRY - ERC-20', () => {
 
     const result = await decodeCall(
       {
-        call: { to: '0xdAC17F958D2ee523a2206206994597C13D831ec7', data },
+        call: { operation: 'call', to: '0xdAC17F958D2ee523a2206206994597C13D831ec7', data },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -59,7 +59,7 @@ describe('BUILTIN_REGISTRY - ERC-20', () => {
 
     const result = await decodeCall(
       {
-        call: { to: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', data, value: '0xde0b6b3a7640000' },
+        call: { operation: 'call', to: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', data, value: '0xde0b6b3a7640000' },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -77,7 +77,7 @@ describe('BUILTIN_REGISTRY - ERC-20', () => {
 
     const result = await decodeCall(
       {
-        call: { to: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', data },
+        call: { operation: 'call', to: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', data },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -146,7 +146,7 @@ describe('BUILTIN_REGISTRY - Permit2', () => {
   it('decodes Permit2 permit on mainnet', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0x000000000022D473030F116dDEE9F6B43aC78BA3', data: samplePermitCalldata },
+        call: { operation: 'call', to: '0x000000000022D473030F116dDEE9F6B43aC78BA3', data: samplePermitCalldata },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -161,7 +161,7 @@ describe('BUILTIN_REGISTRY - Permit2', () => {
   it('resolves the same Permit2 deployment on Arbitrum', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0x000000000022D473030F116dDEE9F6B43aC78BA3', data: samplePermitCalldata },
+        call: { operation: 'call', to: '0x000000000022D473030F116dDEE9F6B43aC78BA3', data: samplePermitCalldata },
         chain: 'eip155:42161',
       },
       { registry: BUILTIN_REGISTRY },
@@ -218,7 +218,7 @@ describe('BUILTIN_REGISTRY - Uniswap V3 SwapRouter02', () => {
   it('decodes exactInputSingle on mainnet SwapRouter02', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45', data: sampleSwapCalldata },
+        call: { operation: 'call', to: '0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45', data: sampleSwapCalldata },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -232,7 +232,7 @@ describe('BUILTIN_REGISTRY - Uniswap V3 SwapRouter02', () => {
   it('decodes the same call on Base (different address per chain)', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0x2626664c2603336E57B271c5C0b26F421741e481', data: sampleSwapCalldata },
+        call: { operation: 'call', to: '0x2626664c2603336E57B271c5C0b26F421741e481', data: sampleSwapCalldata },
         chain: 'eip155:8453',
       },
       { registry: BUILTIN_REGISTRY },
@@ -266,7 +266,7 @@ describe('BUILTIN_REGISTRY - Uniswap V3 SwapRouter02', () => {
 
     const result = await decodeCall(
       {
-        call: { to: '0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45', data: multicallCalldata },
+        call: { operation: 'call', to: '0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45', data: multicallCalldata },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -324,7 +324,7 @@ describe('BUILTIN_REGISTRY - Aave V3 Pool', () => {
 
     const result = await decodeCall(
       {
-        call: { to: '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2', data },
+        call: { operation: 'call', to: '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2', data },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -350,7 +350,7 @@ describe('BUILTIN_REGISTRY - Aave V3 Pool', () => {
 
     const result = await decodeCall(
       {
-        call: { to: '0x794a61358D6845594F94dc1DB02A252b5b4814aD', data },
+        call: { operation: 'call', to: '0x794a61358D6845594F94dc1DB02A252b5b4814aD', data },
         chain: 'eip155:42161',
       },
       { registry: BUILTIN_REGISTRY },
@@ -414,7 +414,7 @@ describe('BUILTIN_REGISTRY - CoW Swap ETH Flow', () => {
   it('decodes createOrder on mainnet CoW SwapEthFlow', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0xbA3cB449bD2B4ADddBc894D8697F5170800EAdeC', data: sampleOrderCalldata },
+        call: { operation: 'call', to: '0xbA3cB449bD2B4ADddBc894D8697F5170800EAdeC', data: sampleOrderCalldata },
         chain: 'eip155:1',
       },
       { registry: BUILTIN_REGISTRY },
@@ -428,7 +428,7 @@ describe('BUILTIN_REGISTRY - CoW Swap ETH Flow', () => {
   it('decodes the same createOrder on Gnosis chain', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0xbA3cB449bD2B4ADddBc894D8697F5170800EAdeC', data: sampleOrderCalldata },
+        call: { operation: 'call', to: '0xbA3cB449bD2B4ADddBc894D8697F5170800EAdeC', data: sampleOrderCalldata },
         chain: 'eip155:100',
       },
       { registry: BUILTIN_REGISTRY },

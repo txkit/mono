@@ -51,6 +51,8 @@ const useEmbeddedWagmi = (config?: TxKit.EmbeddedConfig): TxKit.ResolvedConfig =
         walletConnectProjectId: null,
         wallets: [],
         autoConnect: true,
+        // Storage belongs to the host wagmi config here, txKit does not touch it
+        cookiePersistence: false,
         pollingInterval,
         blockWatching: {
           enabled: config?.blockWatching?.enabled ?? true,

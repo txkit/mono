@@ -22,7 +22,7 @@ const TRANSFER_TO_DEAD_FOR_1 = '0xa9059cbb00000000000000000000000000000000000000
 describe('decodeCall', () => {
   it('returns ETH transfer when data is empty', async () => {
     const result = await decodeCall({
-      call: { to: '0x0000000000000000000000000000000000000001', data: '0x' },
+      call: { operation: 'call', to: '0x0000000000000000000000000000000000000001', data: '0x' },
       chain: 'eip155:1',
     })
     expect(result.selector).toBeNull()
@@ -33,7 +33,7 @@ describe('decodeCall', () => {
   it('decodes ERC-20 transfer with inline ABI', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
         chain: 'eip155:1',
       },
       { abi: ERC20_ABI },
@@ -56,7 +56,7 @@ describe('decodeCall', () => {
     ])
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
         chain: 'eip155:1',
       },
       { registry },
@@ -68,7 +68,7 @@ describe('decodeCall', () => {
   it('falls back to fourByte resolver for unknown selectors', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000003', data: '0xdeadbeef00000000' },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000003', data: '0xdeadbeef00000000' },
         chain: 'eip155:1',
       },
       {
@@ -82,7 +82,7 @@ describe('decodeCall', () => {
 
   it('returns unknown when no resolver matches', async () => {
     const result = await decodeCall({
-      call: { to: '0x0000000000000000000000000000000000000004', data: '0xcafebabe00000000' },
+      call: { operation: 'call', to: '0x0000000000000000000000000000000000000004', data: '0xcafebabe00000000' },
       chain: 'eip155:1',
     })
     expect(result.selector).toBe('0xcafebabe')
@@ -92,7 +92,7 @@ describe('decodeCall', () => {
 
   it('treats undefined data as ETH transfer (no selector, source=unknown)', async () => {
     const result = await decodeCall({
-      call: { to: '0x0000000000000000000000000000000000000005' },
+      call: { operation: 'call', to: '0x0000000000000000000000000000000000000005' },
       chain: 'eip155:1',
     })
     expect(result.selector).toBeNull()
@@ -103,7 +103,7 @@ describe('decodeCall', () => {
   it('treats data shorter than a 4-byte selector as ETH transfer', async () => {
     // 0xabcd has 6 chars including 0x prefix -> length < 10, no selector
     const result = await decodeCall({
-      call: { to: '0x0000000000000000000000000000000000000006', data: '0xabcd' },
+      call: { operation: 'call', to: '0x0000000000000000000000000000000000000006', data: '0xabcd' },
       chain: 'eip155:1',
     })
     expect(result.selector).toBeNull()
@@ -116,7 +116,7 @@ describe('decodeCall', () => {
     // guard this would crash inside viem decodeFunctionData.
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000007', data: '0xa9059cbb0' },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000007', data: '0xa9059cbb0' },
         chain: 'eip155:1',
       },
       { abi: ERC20_ABI },
@@ -133,7 +133,7 @@ describe('decodeCall', () => {
     const truncated = '0xa9059cbb00000000000000000000000000000000000000000000000000000000'
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000008', data: truncated },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000008', data: truncated },
         chain: 'eip155:1',
       },
       { abi: ERC20_ABI },
@@ -156,7 +156,7 @@ describe('decodeCall', () => {
     ])
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
         chain: 'eip155:1',
       },
       { abi: inlineAbi, registry },
@@ -178,7 +178,7 @@ describe('decodeCall', () => {
     ])
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
         chain: 'eip155:1',
       },
       { registry },
@@ -191,7 +191,7 @@ describe('decodeCall', () => {
     let fourByteCalls = 0
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
         chain: 'eip155:1',
       },
       {
@@ -217,7 +217,7 @@ describe('decodeCall', () => {
     ])
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000002', data: TRANSFER_TO_DEAD_FOR_1 },
         chain: 'eip155:1',
       },
       { registry },
@@ -228,7 +228,7 @@ describe('decodeCall', () => {
   it('returns unknown when fourByte resolver returns null', async () => {
     const result = await decodeCall(
       {
-        call: { to: '0x0000000000000000000000000000000000000009', data: '0xcafebabe00000000' },
+        call: { operation: 'call', to: '0x0000000000000000000000000000000000000009', data: '0xcafebabe00000000' },
         chain: 'eip155:1',
       },
       { fourByte: async () => null },
